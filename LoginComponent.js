@@ -1,0 +1,99 @@
+import React, { useState } from 'react';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
+
+const commonInputStyles = {
+  width: '80%',
+  height: 40,
+  borderWidth: 1,
+  borderColor: '#ccc',
+  borderRadius: 5,
+  paddingLeft: 10,
+  marginBottom: 20,
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#fff', // Set a background color
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    marginBottom: 30,
+    color: 'blue', // Change text color
+  },
+  input: {
+    ...commonInputStyles,
+  },
+  error: {
+    color: 'red',
+    marginBottom: 20,
+  },
+  button: {
+    width: '80%',
+    height: 40,
+    backgroundColor: 'blue', // Change button background color
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  buttonText: {
+    color: 'white', // Change button text color
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  linkText: {
+    color: 'blue',
+    fontSize: 16,
+    marginTop: 10,
+  },
+});
+
+const LoginScreen = ({ navigation }) => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [errorMessage, setErrorMessage] = useState(null);
+
+  const handleLogin = async () => {
+    try {
+      const auth = getAuth(); // Get the auth object
+      await signInWithEmailAndPassword(auth, email, password);
+      // Successfully logged in, you can navigate to the home screen or perform other actions here
+      console.log('Login successful');
+    } catch (error) {
+      setErrorMessage(error.message);
+      console.error('Login failed', error);
+    }
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Login</Text>
+      {errorMessage && <Text style={styles.error}>{errorMessage}</Text>}
+      <TextInput
+        placeholder="Email"
+        onChangeText={(text) => setEmail(text)}
+        value={email}
+        style={styles.input}
+      />
+      <TextInput
+        placeholder="Password"
+        onChangeText={(text) => setPassword(text)}
+        value={password}
+        secureTextEntry
+        style={styles.input}
+      />
+      <TouchableOpacity onPress={handleLogin} style={styles.button}>
+        <Text style={styles.buttonText}>Login</Text>
+      </TouchableOpacity>
+      <TouchableOpacity onPress={() => navigation.navigate('Register')}>
+        <Text style={styles.linkText}>Don't have an account? Register here.</Text>
+      </TouchableOpacity>
+    </View>
+  );
+};
+
+export default LoginScreen;

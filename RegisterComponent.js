@@ -1,0 +1,115 @@
+import React, { useState } from 'react';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth';
+
+const commonInputStyles = {
+  width: '80%',
+  height: 40,
+  borderWidth: 1,
+  borderColor: '#ccc',
+  borderRadius: 5,
+  paddingLeft: 10,
+  marginBottom: 20,
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#fff', // Set a background color
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    marginBottom: 30,
+    color: 'blue', // Change text color
+  },
+  input: {
+    ...commonInputStyles,
+  },
+  error: {
+    color: 'red',
+    marginBottom: 20,
+  },
+  button: {
+    width: '80%',
+    height: 40,
+    backgroundColor: 'blue', // Change button background color
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  buttonText: {
+    color: 'white', // Change button text color
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  linkText: {
+    color: 'blue',
+    fontSize: 16,
+    marginTop: 10,
+  },
+});
+
+const RegisterScreen = ({ navigation }) => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [errorMessage, setErrorMessage] = useState(null);
+
+  const handleRegister = async () => {
+    try {
+      // Check if passwords match
+      if (password !== confirmPassword) {
+        setErrorMessage('Passwords do not match');
+        return;
+      }
+
+      const auth = getAuth(); // Get the auth object
+      await createUserWithEmailAndPassword(auth, email, password);
+
+      // Successful registration, you can navigate to another screen or perform other actions
+      console.log('Registration successful');
+    } catch (error) {
+      // Handle registration error
+      setErrorMessage(error.message);
+      console.error('Registration failed', error);
+    }
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Register</Text>
+      {errorMessage && <Text style={styles.error}>{errorMessage}</Text>}
+      <TextInput
+        placeholder="Email"
+        onChangeText={(text) => setEmail(text)}
+        value={email}
+        style={styles.input}
+      />
+      <TextInput
+        placeholder="Password"
+        onChangeText={(text) => setPassword(text)}
+        value={password}
+        secureTextEntry
+        style={styles.input}
+      />
+      <TextInput
+        placeholder="Confirm Password"
+        onChangeText={(text) => setConfirmPassword(text)}
+        value={confirmPassword}
+        secureTextEntry
+        style={styles.input}
+      />
+      <TouchableOpacity onPress={handleRegister} style={styles.button}>
+        <Text style={styles.buttonText}>Register</Text>
+      </TouchableOpacity>
+      <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+        <Text style={styles.linkText}>Already have an account? Login here.</Text>
+      </TouchableOpacity>
+    </View>
+  );
+};
+
+export default RegisterScreen;
