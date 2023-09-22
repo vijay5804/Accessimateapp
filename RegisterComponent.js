@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
 import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth';
+import { useNavigation } from '@react-navigation/native'; // Import useNavigation
 
 const commonInputStyles = {
   width: '80%',
@@ -52,11 +53,14 @@ const styles = StyleSheet.create({
   },
 });
 
-const RegisterScreen = ({ navigation }) => {
+const RegisterScreen = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState(null);
+
+  // Use the useNavigation hook to access the navigation object
+  const navigation = useNavigation();
 
   const handleRegister = async () => {
     try {
@@ -69,7 +73,8 @@ const RegisterScreen = ({ navigation }) => {
       const auth = getAuth(); // Get the auth object
       await createUserWithEmailAndPassword(auth, email, password);
 
-      // Successful registration, you can navigate to another screen or perform other actions
+      // Successful registration, navigate to the homepage or login screen
+      navigation.navigate('Home'); // Replace 'Home' with the name of your homepage screen
       console.log('Registration successful');
     } catch (error) {
       // Handle registration error
