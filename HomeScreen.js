@@ -1,60 +1,52 @@
 import React from 'react';
 import { View, ScrollView, StyleSheet } from 'react-native';
-import { Appbar, Card, List, Divider } from 'react-native-paper';
+import { Container, Header, Content, Card, CardItem, Text, Button, Icon } from 'native-base';
 
 const HomePage = ({ navigation }) => {
   return (
-    <ScrollView style={styles.container}>
-      <Appbar.Header>
-        <Appbar.Content title="AccessiMate" />
-        <Appbar.Action
-          icon="account-circle"
-          onPress={() => navigation.navigate('Profile')}
-        />
-      </Appbar.Header>
+    <Container>
+      <Header>
+        <Text>AccessiMate</Text>
+        <Button transparent onPress={() => navigation.navigate('Profile')}>
+          <Icon name="person" />
+        </Button>
+      </Header>
+      <Content padder>
+        <Card>
+          <CardItem header>
+            <Text>Accessibility Database</Text>
+          </CardItem>
+          <CardItem>
+            {/* Add content and functionality for the Accessibility Database section */}
+          </CardItem>
+        </Card>
 
-      <Card>
-        <Card.Title title="Accessibility Database" />
-        <Card.Content>
-          {/* Add content and functionality for the Accessibility Database section */}
-        </Card.Content>
-      </Card>
+        <Card>
+          <CardItem header>
+            <Text>Indoor Navigation</Text>
+          </CardItem>
+          <CardItem>
+            {/* Add content and functionality for the Indoor Navigation section */}
+          </CardItem>
+        </Card>
 
-      <Card>
-        <Card.Title title="Indoor Navigation" />
-        <Card.Content>
-          {/* Add content and functionality for the Indoor Navigation section */}
-        </Card.Content>
-      </Card>
+        {/* Add more sections for Navigation, Communication Assistance, Real-Time Info, etc. */}
 
-      {/* Add more sections for Navigation, Communication Assistance, Real-Time Info, etc. */}
-      
-      <Divider style={styles.divider} />
-
-      <List.Section>
-        <List.Item
-          title="Personalized Profile"
-          left={() => <List.Icon icon="account-circle" />}
-          onPress={() => navigation.navigate('Profile')}
-        />
-        <List.Item
-          title="Settings and Preferences"
-          left={() => <List.Icon icon="settings" />}
-          onPress={() => navigation.navigate('Settings')}
-        />
-        {/* Add more list items for other options */}
-      </List.Section>
-    </ScrollView>
+        <Button
+          block
+          onPress={() => navigation.navigate('Community')}
+          style={styles.button}
+        >
+          <Text>Join the Community</Text>
+        </Button>
+      </Content>
+    </Container>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#f5f5f5',
-  },
-  divider: {
-    marginVertical: 10,
+  button: {
+    marginVertical: 20,
   },
 });
 
