@@ -206,15 +206,15 @@ const styles = StyleSheet.create({
     position: "absolute",
   },
   emergencyButtonItem: {
-    top: 3,
-    left: -1,
+    top: 2,
+    left: 0,
     width: 105,
     height: 102,
     position: "absolute",
   },
   sos: {
     top: 39,
-    left: 32,
+    left: 34,
     color: Color.colorWhite,
     width: 40,
     height: 38,
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
   },
   emergencyButton: {
     top: 550,
-    left: 126,
+    left: 130,
     width: 103,
     height: 99,
   },

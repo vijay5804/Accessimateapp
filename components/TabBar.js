@@ -1,11 +1,12 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import Icon from 'react-native-vector-icons/FontAwesome'; // Import icons from the library
+import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native'; // Import Image component
 
 const TabBar = ({ activeTab, setActiveTab }) => {
   const tabs = [
-    { name: 'Home', icon: 'home' }, // Add your tab names and corresponding icons here
-    { name: 'Profile', icon: 'user' },
+    { name: 'Home', icon: require('../assets/Home.png') },
+    { name: 'Maps', icon: require('../assets/Location.png') },
+    { name: 'Notification', icon: require('../assets/Bell.png') }, // New tab
+    { name: 'Profile', icon: require('../assets/Profile.png') }, // New tab
   ];
 
   return (
@@ -19,19 +20,10 @@ const TabBar = ({ activeTab, setActiveTab }) => {
           ]}
           onPress={() => setActiveTab(index)}
         >
-          <Icon
-            name={tab.icon}
-            size={20} // Adjust the icon size as needed
-            color={activeTab === index ? '#FFF' : '#666'} // Icon color
+          <Image
+            source={tab.icon}
+            style={styles.tabIcon}
           />
-          <Text
-            style={[
-              styles.tabText,
-              activeTab === index ? styles.activeTabText : null,
-            ]}
-          >
-            {tab.name}
-          </Text>
         </TouchableOpacity>
       ))}
     </View>
@@ -43,13 +35,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
-    backgroundColor: '#007BFF', // Background color of the tab bar
-    height: 50, // Adjust the height as needed
+    backgroundColor: '#007BFF',
+    height: 50,
     borderTopWidth: 1,
     borderTopColor: '#DDD',
-    position: 'absolute', // Position the tab bar at the bottom
-    bottom: 0, // Place it at the bottom of the screen
-    left: 0, // Stretch it horizontally
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
     right: 0,
   },
   tab: {
@@ -57,15 +49,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 10,
   },
+  tabIcon: {
+    width: 20,
+    height: 20,
+  },
   tabText: {
     fontSize: 16,
-    color: '#666', // Default text color
+    color: '#666',
   },
   activeTab: {
-    backgroundColor: '#0056b3', // Background color of the active tab
+    backgroundColor: '#0056b3',
   },
   activeTabText: {
-    color: '#FFF', // Text color of the active tab
+    color: '#FFF',
   },
 });
 
