@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
 import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
+import { useNavigation } from '@react-navigation/native'; // Import useNavigation
 
 const commonInputStyles = {
   width: '80%',
@@ -52,16 +53,21 @@ const styles = StyleSheet.create({
   },
 });
 
-const LoginScreen = ({ navigation }) => {
+const LoginScreen = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState(null);
+
+  // Use the useNavigation hook to access the navigation object
+  const navigation = useNavigation();
 
   const handleLogin = async () => {
     try {
       const auth = getAuth(); // Get the auth object
       await signInWithEmailAndPassword(auth, email, password);
-      // Successfully logged in, you can navigate to the home screen or perform other actions here
+      
+      // Successfully logged in, navigate to the homepage
+      navigation.navigate('Home'); // Replace 'Home' with the name of your homepage screen
       console.log('Login successful');
     } catch (error) {
       setErrorMessage(error.message);
