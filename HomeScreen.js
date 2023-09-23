@@ -2,8 +2,9 @@ import * as React from "react";
 import { Text, StyleSheet, View, Pressable } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Image } from "expo-image";
+import { useState } from "react";
 import { useNavigation } from "@react-navigation/native";
-import { Color, FontFamily, FontSize, Border } from "../GlobalStyles";
+import { Color, FontFamily, FontSize, Border } from "./GlobalStyles";
 
 const HomeScreen = () => {
   const navigation = useNavigation();
@@ -64,19 +65,19 @@ const HomeScreen = () => {
         <Image
           style={styles.emergencyButtonChild}
           contentFit="cover"
-          source={require("../assets/ellipse-2.png")}
+          source={require("./assets/favicon.png")}
         />
         <Image
           style={styles.emergencyButtonItem}
           contentFit="cover"
-          source={require("../assets/ellipse-3.png")}
+          source={require("./assets/favicon.png")}
         />
         <Text style={[styles.sos, styles.sosTypo]}>SOS</Text>
       </Pressable>
       <Image
         style={styles.icons}
         contentFit="cover"
-        source={require("../assets/icons.png")}
+        source={require("./assets/favicon.png")}
       />
     </View>
   );
