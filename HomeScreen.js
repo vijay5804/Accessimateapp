@@ -2,33 +2,12 @@ import * as React from "react";
 import { Text, StyleSheet, View, Pressable } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Image } from "expo-image";
-import { useState } from "react";
 import { useNavigation } from "@react-navigation/native";
+import TabBar from "./components/TabBar";
 import { Color, FontFamily, FontSize, Border } from "./GlobalStyles";
 
 const HomeScreen = () => {
   const navigation = useNavigation();
-
-  const [searchQuery, setSearchQuery] = useState('');
-
-  // Dummy list of destinations for demonstration
-  const destinations = [
-    'Destination 1',
-    'Destination 2',
-    'Destination 3',
-    // Add more destinations here
-  ];
-
-  const performSearch = () => {
-    // Implement your search logic here
-    // For demonstration, we filter the destinations based on the search query
-    const filteredDestinations = destinations.filter((destination) =>
-      destination.toLowerCase().includes(searchQuery.toLowerCase())
-    );
-
-    // You can use 'filteredDestinations' to display search results or take further actions.
-    console.log('Search results:', filteredDestinations);
-  };
 
   return (
     <View style={styles.androidLarge1}>
@@ -42,16 +21,19 @@ const HomeScreen = () => {
         colors={["#0085ff", "#00b2ff"]}
       />
       <Text style={[styles.accessimate, styles.sosTypo]}>AccessiMate</Text>
-      <TextInput
-        style={styles.searchInput}
-        onChangeText={(text) => setSearchQuery(text)}
-        value={searchQuery}
-        placeholder="Search..."
-      />
-      <TouchableOpacity onPress={performSearch} style={styles.searchButton}>
-        <Text>Search</Text>
-      </TouchableOpacity>
-      {/* Other components */}
+      <View style={[styles.searchTab, styles.searchLayout]}>
+        <View style={[styles.searchTabInner, styles.searchLayout]}>
+          <View style={[styles.searchTabInner, styles.searchLayout]}>
+            <View style={styles.groupChild} />
+          </View>
+        </View>
+        <Text style={[styles.search, styles.searchTypo]}>Search</Text>
+        <Image
+          style={styles.frameIcon}
+          contentFit="cover"
+          source={require("./assets/frame.png")}
+        /> 
+      </View>
       <View style={[styles.cards, styles.cardsShadowBox]}>
         <View style={[styles.cardsChild, styles.cardsLayout]} />
         <View style={[styles.cardsItem, styles.cardsLayout]} />
@@ -65,20 +47,16 @@ const HomeScreen = () => {
         <Image
           style={styles.emergencyButtonChild}
           contentFit="cover"
-          source={require("./assets/favicon.png")}
+          source={require("./assets/ellipse-2.png")}
         />
         <Image
           style={styles.emergencyButtonItem}
           contentFit="cover"
-          source={require("./assets/favicon.png")}
+          source={require("./assets/ellipse-3.png")}
         />
         <Text style={[styles.sos, styles.sosTypo]}>SOS</Text>
       </Pressable>
-      <Image
-        style={styles.icons}
-        contentFit="cover"
-        source={require("./assets/favicon.png")}
-      />
+      <TabBar/>
     </View>
   );
 };
@@ -228,15 +206,15 @@ const styles = StyleSheet.create({
     position: "absolute",
   },
   emergencyButtonItem: {
-    top: 3,
-    left: -1,
+    top: 2,
+    left: 0,
     width: 105,
     height: 102,
     position: "absolute",
   },
   sos: {
     top: 39,
-    left: 32,
+    left: 34,
     color: Color.colorWhite,
     width: 40,
     height: 38,
@@ -245,8 +223,8 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   emergencyButton: {
-    top: 584,
-    left: 126,
+    top: 550,
+    left: 130,
     width: 103,
     height: 99,
   },

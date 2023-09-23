@@ -18,3 +18,7 @@ export const FontFamily = {
     br_5xl: 24,
   };
   
+  export const Padding = {
+    p_21xl: 32, // Define the padding value here
+    // Add more padding values as needed
+  };
