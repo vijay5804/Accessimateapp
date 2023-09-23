@@ -8,6 +8,27 @@ import { Color, FontFamily, FontSize, Border } from "../GlobalStyles";
 const AndroidLarge1 = () => {
   const navigation = useNavigation();
 
+  const [searchQuery, setSearchQuery] = useState('');
+
+  // Dummy list of destinations for demonstration
+  const destinations = [
+    'Destination 1',
+    'Destination 2',
+    'Destination 3',
+    // Add more destinations here
+  ];
+
+  const performSearch = () => {
+    // Implement your search logic here
+    // For demonstration, we filter the destinations based on the search query
+    const filteredDestinations = destinations.filter((destination) =>
+      destination.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+
+    // You can use 'filteredDestinations' to display search results or take further actions.
+    console.log('Search results:', filteredDestinations);
+  };
+
   return (
     <View style={styles.androidLarge1}>
       <View style={styles.welcomeParent}>
