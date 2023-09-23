@@ -3,6 +3,7 @@ import { Text, StyleSheet, View, Pressable } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Image } from "expo-image";
 import { useNavigation } from "@react-navigation/native";
+import TabBar from "./components/TabBar";
 import { Color, FontFamily, FontSize, Border } from "./GlobalStyles";
 
 const HomeScreen = () => {
@@ -30,7 +31,7 @@ const HomeScreen = () => {
         <Image
           style={styles.frameIcon}
           contentFit="cover"
-          source={require("./assets/icon.png")}
+          source={require("./assets/frame.png")}
         /> 
       </View>
       <View style={[styles.cards, styles.cardsShadowBox]}>
@@ -46,20 +47,16 @@ const HomeScreen = () => {
         <Image
           style={styles.emergencyButtonChild}
           contentFit="cover"
-          source={require("./assets/icon.png")}
+          source={require("./assets/ellipse-2.png")}
         />
         <Image
           style={styles.emergencyButtonItem}
           contentFit="cover"
-          source={require("./assets/icon.png")}
+          source={require("./assets/ellipse-3.png")}
         />
         <Text style={[styles.sos, styles.sosTypo]}>SOS</Text>
       </Pressable>
-      <Image
-        style={styles.icons}
-        contentFit="cover"
-        source={require("./assets/icon.png")}
-      />
+      <TabBar/>
     </View>
   );
 };
@@ -226,7 +223,7 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   emergencyButton: {
-    top: 584,
+    top: 550,
     left: 126,
     width: 103,
     height: 99,
