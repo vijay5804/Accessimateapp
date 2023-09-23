@@ -20,19 +20,16 @@ const AndroidLarge1 = () => {
         colors={["#0085ff", "#00b2ff"]}
       />
       <Text style={[styles.accessimate, styles.sosTypo]}>AccessiMate</Text>
-      <View style={[styles.searchTab, styles.searchLayout]}>
-        <View style={[styles.searchTabInner, styles.searchLayout]}>
-          <View style={[styles.searchTabInner, styles.searchLayout]}>
-            <View style={styles.groupChild} />
-          </View>
-        </View>
-        <Text style={[styles.search, styles.searchTypo]}>Search</Text>
-        <Image
-          style={styles.frameIcon}
-          contentFit="cover"
-          source={require("../assets/frame.png")}
-        />
-      </View>
+      <TextInput
+        style={styles.searchInput}
+        onChangeText={(text) => setSearchQuery(text)}
+        value={searchQuery}
+        placeholder="Search..."
+      />
+      <TouchableOpacity onPress={performSearch} style={styles.searchButton}>
+        <Text>Search</Text>
+      </TouchableOpacity>
+      {/* Other components */}
       <View style={[styles.cards, styles.cardsShadowBox]}>
         <View style={[styles.cardsChild, styles.cardsLayout]} />
         <View style={[styles.cardsItem, styles.cardsLayout]} />
