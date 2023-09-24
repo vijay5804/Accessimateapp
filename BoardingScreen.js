@@ -18,7 +18,7 @@ const BoardingScreen = ({ navigation }) => {
   const handleProceed = () => {
     if (selectedDisability) {
       // Navigate to the HomeScreen
-      navigation.navigate("HomeScreen"); // "Home" should match the name of the screen in your navigator
+      navigation.navigate("Home"); // "Home" should match the name of the screen in your navigator
     } else {
       alert("Please select a disability.");
     }

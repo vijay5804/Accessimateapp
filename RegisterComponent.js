@@ -87,7 +87,7 @@ const RegisterScreen = () => {
       await createUserWithEmailAndPassword(auth, email, password);
 
       // Successful registration, navigate to the homepage or login screen
-      navigation.navigate('Home'); // Replace 'Home' with the name of your homepage screen
+      navigation.navigate('Board'); // Replace 'Home' with the name of your homepage screen
       console.log('Registration successful');
     } catch (error) {
       // Handle registration error

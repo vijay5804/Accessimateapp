@@ -8,6 +8,7 @@ import { initializeApp } from 'firebase/app';
 import ProfileScreen from './ProfileScreen';
 import NotificationScreen from './NotificationScreen';
 import LocationScreen from './LocationScreen';
+import BoardingScreen from './BoardingScreen';
 
 const firebaseConfig = {
   apiKey: "AIzaSyCedB-4LvtpQwsOzg2Gl2VjASlMsS34Y7o",
@@ -32,7 +33,8 @@ const App = () => {
         <Stack.Screen name="Location" component={LocationScreen} />
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="Register" component={RegisterScreen} />
-        <Stack.Screen name="Home" component={HomeScreen} />
+        <Stack.Screen name="Home" component={HomeScreen} /> 
+        <Stack.Screen name="Board" component={BoardingScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
