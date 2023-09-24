@@ -26,34 +26,33 @@ const Cards = () => {
   return (
     <View style={[styles.cards, styles.cardsShadowBox]}>
         <Pressable onPress={handleVolunteerCardPress} style={[styles.PressableImage]}>
-          <Text>Volunteer</Text>
         <Image
           style={[styles.cardsChild, styles.cardsLayout]}
           contentFit="cover"
           source={require("../assets/VolunteerCard.png")}
-        /><Text>Volunteer</Text>
+        /><Text style={[styles.CardText1]}>Volunteer</Text>
         </Pressable>
         <Pressable onPress={handleLocationCardPress} style={[styles.PressableImage]}>
         <Image
           style={[styles.cardsInner, styles.cardsInnerLayout]}
           contentFit="cover"
           source={require("../assets/LocationCard.png")}
-        />
+        /><Text style={[styles.CardText2]}>Location</Text>
         </Pressable>
         <Pressable onPress={handleCommunityPress} style={[styles.PressableImage]}>
         <Image
           style={[styles.cardsItem, styles.cardsLayout]}
           contentFit="cover"
           source={require("../assets/Community.png")}
-        />
+        /><Text style={[styles.CardText3]}>Community</Text>
         </Pressable>
         <Pressable onPress={handleTravelIconPress} style={[styles.PressableImage]}>
         <Image
-          style={[styles.cardsItem, styles.cardsInnerLayout]}
+          style={[styles.cardschildren, styles.cardsInnerLayout]}
           contentFit="cover"
           source={require("../assets/TravelIcon.png")}
           onError={(error) => console.error("Image loading error:", error)}
-        />
+        /><Text style={[styles.CardText4]}>Travel</Text>
         </Pressable>
       </View>
   );
@@ -134,6 +133,26 @@ const styles = StyleSheet.create({
     backgroundColor: "transparent",
     position: "absolute",
   },
+  CardText1: {
+    left:37,
+    top: 8,
+  },
+  CardText2: {
+    left:207,
+    top: -13,
+  },
+  CardText3: {
+    left:30,
+    top: 187,
+  },
+  CardText4: {
+    left:217,
+    top: 170,
+  },
+  cardschildren: {
+    left:37,
+    top: 160,
+  },
   accessimate: {
     top: 15,
     left: 130,
@@ -186,7 +205,7 @@ const styles = StyleSheet.create({
     top: 177,
   },
   cardsInner: {
-    top: 0,
+    top: -21,
   },
   rectangleView: {
     top: 177,
