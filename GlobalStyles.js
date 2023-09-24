@@ -2,7 +2,6 @@
 export const FontFamily = {
     interBold: "Inter-Bold",
     interBlack: "Inter-Black",
-    Lobster: "Lobster-Regular",
   };
   /* font sizes */
   export const FontSize = {

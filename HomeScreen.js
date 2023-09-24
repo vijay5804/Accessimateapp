@@ -1,34 +1,15 @@
 import * as React from "react";
-import { Text, StyleSheet, View, Pressable } from "react-native";
+import { Text, StyleSheet, View, Pressable, Image, TextInput } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
-import { Image } from "expo-image";
 import { useNavigation } from "@react-navigation/native";
 import { Color, FontFamily, FontSize, Border } from "./GlobalStyles";
 import TabBar from "./components/TabBar";
+import Cards from './components/Cards';
+import Sos from './components/Sos';
 
 const HomeScreen = () => {
   const navigation = useNavigation();
-  const handleVolunteerCardPress = () => {
-    console.log("Pressed on Volunteer Card");
-    // Add your custom logic here
-  };
-  const handleLocationCardPress = () => {
-    console.log("Pressed on Location Card");
-    // Add your custom logic here
-  };
-
-  // Handle the press for Community image
-  const handleCommunityPress = () => {
-    console.log("Pressed on Community");
-    // Add your custom logic here
-  };
-
-  // Handle the press for Travel Icon image
-  const handleTravelIconPress = () => {
-    console.log("Pressed on Travel Icon");
-    // Add your custom logic here
-  };
-
+  
   return (
     <View style={styles.androidLarge1}>
 
@@ -42,65 +23,19 @@ const HomeScreen = () => {
         colors={["#0085ff", "#00b2ff"]}
       />
       <Image style={[styles.accessimate, styles.sosTypo]} source={require("./assets/AccessiMate.png")}></Image>
-      <View style={[styles.searchTab, styles.searchLayout]}>
-        <View style={[styles.searchTabInner, styles.searchLayout]}>
-          <View style={[styles.searchTabInner, styles.searchLayout]}>
-            <View style={styles.groupChild} />
-          </View>
-        </View>
-        <Text style={[styles.search, styles.searchTypo]}>Search</Text>
-        <Image
-          style={styles.frameIcon}
-          contentFit="cover"
-          source={require("./assets/frame.png")}
-        /> 
-      </View>
-      <View style={[styles.cards, styles.cardsShadowBox]}>
-        <Pressable onPress={handleVolunteerCardPress}>
-        <Image
-          style={[styles.cardsChild, styles.cardsLayout]}
-          contentFit="cover"
-          source={require("./assets/VolunteerCard.png")}
-        />
-        </Pressable>
-        <Pressable onPress={handleLocationCardPress}>
-        <Image
-          style={[styles.cardsInner, styles.cardsInnerLayout]}
-          contentFit="cover"
-          source={require("./assets/LocationCard.png")}
-        />
-        </Pressable>
-        <Pressable onPress={handleCommunityPress}>
-        <Image
-          style={[styles.cardsItem, styles.cardsLayout]}
-          contentFit="cover"
-          source={require("./assets/Community.png")}
-        />
-        </Pressable>
-        <Pressable onPress={handleTravelIconPress}>
-        <Image
-          style={[styles.cardsItem, styles.cardsInnerLayout]}
-          contentFit="cover"
-          source={require("./assets/TravelIcon.png")}
-        />
-        </Pressable>
-      </View>
-      <Pressable
-        style={[styles.emergencyButton, styles.cardsShadowBox]}
-        onPress={() => navigation.navigate("AndroidLarge2")}
-      >
-        <Image
-          style={styles.emergencyButtonChild}
-          contentFit="cover"
-          source={require("./assets/ellipse-2.png")}
-        />
-        <Image
-          style={styles.emergencyButtonItem}
-          contentFit="cover"
-          source={require("./assets/ellipse-3.png")}
-        />
-        <Text style={[styles.sos, styles.sosTypo]}>SOS</Text>
-      </Pressable>
+      <View style={styles.searchBar}>
+      <TextInput
+        style={styles.searchInput}
+        placeholder="Search"
+        placeholderTextColor="#888"
+      />
+      <Image
+        style={styles.searchIcon}
+        source={require('./assets/frame.png')}
+      />
+    </View>
+      <Cards/>
+      <Sos/>
       <TabBar/>
     </View>
   );
@@ -192,6 +127,34 @@ const styles = StyleSheet.create({
     color: Color.colorBlack,
     fontSize: FontSize.size_lg,
   },
+  searchBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    padding: 8,
+    top:40,
+    color: "Black",
+    borderTopLeftRadius: 30, // Added curved edges
+    borderTopRightRadius: 30,
+    borderBottomRightRadius: 30,
+    borderBottomLeftRadius: 30,
+    opacity: 0.75,
+    backgroundColor: "#D9D9D9",
+    margin: 16,
+    elevation: 2, // Add elevation for shadow on Android
+  },
+  searchInput: {
+    flex: 1,
+    paddingLeft: 8,
+    fontSize: 16,
+    color: 'black',
+  },
+  searchIcon: {
+    width: 24,
+    height: 24,
+    tintColor: 'black',
+  },
   groupChild: {
     borderRadius: 103,
     backgroundColor: Color.colorGainsboro,
@@ -225,8 +188,14 @@ const styles = StyleSheet.create({
     top: 63,
     left: 18,
   },
+  cardsChild: {
+    top: 0,
+  },
   cardsItem: {
     top: 177,
+  },
+  cardsInner: {
+    top: 0,
   },
   rectangleView: {
     top: 177,
@@ -297,30 +266,6 @@ const styles = StyleSheet.create({
     width: "100%",
     height: 800,
     overflow: "hidden",
-  },
-  cardsChild: {
-    top: 0,
-    elevation: 4, // Add elevation for shadow
-    shadowColor: 'rgba(0, 0, 0, 0.5)', // Shadow color
-    shadowOpacity: 0.5, // Shadow opacity
-    shadowRadius: 4, // Shadow radius
-    shadowOffset: {
-      width: 0,
-      height: 2, // Adjust the height for the desired shadow effect
-    },
-  },
-
-  // Add shadow properties to the cardsInner
-  cardsInner: {
-    top: 0,
-    elevation: 4, // Add elevation for shadow
-    shadowColor: 'rgba(0, 0, 0, 0.5)', // Shadow color
-    shadowOpacity: 0.5, // Shadow opacity
-    shadowRadius: 4, // Shadow radius
-    shadowOffset: {
-      width: 0,
-      height: 2, // Adjust the height for the desired shadow effect
-    },
   },
 });
 

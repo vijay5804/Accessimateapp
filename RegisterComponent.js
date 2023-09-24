@@ -43,6 +43,7 @@ const styles = StyleSheet.create({
     height: 40,
     backgroundColor: '#029EFB', // Change button background color
     borderRadius: 5,
+    top:10,
     justifyContent: 'center',
     alignItems: 'center',
     borderBottomLeftRadius: 10,
@@ -59,6 +60,7 @@ const styles = StyleSheet.create({
     color: '#029EFB',
     fontSize: 16,
     marginTop: 10,
+    top:10,
   },
 });
 
