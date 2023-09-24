@@ -225,14 +225,8 @@ const styles = StyleSheet.create({
     top: 63,
     left: 18,
   },
-  cardsChild: {
-    top: 0,
-  },
   cardsItem: {
     top: 177,
-  },
-  cardsInner: {
-    top: 0,
   },
   rectangleView: {
     top: 177,
@@ -303,6 +297,30 @@ const styles = StyleSheet.create({
     width: "100%",
     height: 800,
     overflow: "hidden",
+  },
+  cardsChild: {
+    top: 0,
+    elevation: 4, // Add elevation for shadow
+    shadowColor: 'rgba(0, 0, 0, 0.5)', // Shadow color
+    shadowOpacity: 0.5, // Shadow opacity
+    shadowRadius: 4, // Shadow radius
+    shadowOffset: {
+      width: 0,
+      height: 2, // Adjust the height for the desired shadow effect
+    },
+  },
+
+  // Add shadow properties to the cardsInner
+  cardsInner: {
+    top: 0,
+    elevation: 4, // Add elevation for shadow
+    shadowColor: 'rgba(0, 0, 0, 0.5)', // Shadow color
+    shadowOpacity: 0.5, // Shadow opacity
+    shadowRadius: 4, // Shadow radius
+    shadowOffset: {
+      width: 0,
+      height: 2, // Adjust the height for the desired shadow effect
+    },
   },
 });
 

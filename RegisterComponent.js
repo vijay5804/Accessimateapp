@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Image } from 'react-native';
 import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth';
-import { useNavigation } from '@react-navigation/native'; // Import useNavigation
+import { useNavigation } from '@react-navigation/native';
+import { useFonts, Lobster } from '@expo-google-fonts/inter'; // Import useNavigation
 
 const commonInputStyles = {
   width: '80%',
@@ -28,6 +29,10 @@ const styles = StyleSheet.create({
   },
   input: {
     ...commonInputStyles,
+    borderBottomLeftRadius: 10,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+    borderBottomRightRadius: 10,
   },
   error: {
     color: 'red',
@@ -36,10 +41,14 @@ const styles = StyleSheet.create({
   button: {
     width: '80%',
     height: 40,
-    backgroundColor: 'blue', // Change button background color
+    backgroundColor: '#029EFB', // Change button background color
     borderRadius: 5,
     justifyContent: 'center',
     alignItems: 'center',
+    borderBottomLeftRadius: 10,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+    borderBottomRightRadius: 10,
   },
   buttonText: {
     color: 'white', // Change button text color
@@ -47,7 +56,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   linkText: {
-    color: 'blue',
+    color: '#029EFB',
     fontSize: 16,
     marginTop: 10,
   },
@@ -58,7 +67,9 @@ const RegisterScreen = () => {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState(null);
-
+  const [fontsLoaded] = useFonts({
+    'Lobster-Regular': require('./assets/fonts/Lobster-Regular.ttf'),
+  });
   // Use the useNavigation hook to access the navigation object
   const navigation = useNavigation();
 
@@ -85,7 +96,8 @@ const RegisterScreen = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Register</Text>
+      <Image style={{top:-20}} source={require("./assets/AccessiMate.png")}/>
+      <Text style={{ fontFamily: 'Lobster-Regular', fontSize: 30,top:-10,color: "#029EFB" }}>Register</Text>
       {errorMessage && <Text style={styles.error}>{errorMessage}</Text>}
       <TextInput
         placeholder="Email"

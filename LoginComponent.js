@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Image } from 'react-native';
 import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
 import { useNavigation } from '@react-navigation/native'; // Import useNavigation
+import { useFonts, Lobster } from '@expo-google-fonts/inter';
+
 
 const commonInputStyles = {
   width: '80%',
@@ -24,10 +26,16 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: 'bold',
     marginBottom: 30,
-    color: 'blue', // Change text color
+    color: '#029EFB',
+    fontFamily: 'Lobster-Regular',
+    fontSize: 40,// Change text color
   },
   input: {
     ...commonInputStyles,
+    borderBottomLeftRadius: 10,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+    borderBottomRightRadius: 10,
   },
   error: {
     color: 'red',
@@ -36,8 +44,13 @@ const styles = StyleSheet.create({
   button: {
     width: '80%',
     height: 40,
-    backgroundColor: 'blue', // Change button background color
+    backgroundColor: '#029EFB', // Change button background color
     borderRadius: 5,
+    borderBottomLeftRadius: 10,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+    borderBottomRightRadius: 10,
+    top: 10,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -47,13 +60,17 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   linkText: {
-    color: 'blue',
+    color: '#029EFB',
     fontSize: 16,
     marginTop: 10,
+    top:10,
   },
 });
 
 const LoginScreen = () => {
+  const [fontsLoaded] = useFonts({
+    'Lobster-Regular': require('./assets/fonts/Lobster-Regular.ttf'),
+  });
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState(null);
@@ -77,7 +94,8 @@ const LoginScreen = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Login</Text>
+      <Image style={{top:-20}} source={require("./assets/AccessiMate.png")}/>
+      <Text style={{ fontFamily: 'Lobster-Regular', fontSize: 30,top:-10,color: "#029EFB" }}>Login</Text>
       {errorMessage && <Text style={styles.error}>{errorMessage}</Text>}
       <TextInput
         placeholder="Email"

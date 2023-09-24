@@ -45,11 +45,13 @@ const styles = StyleSheet.create({
     backgroundColor: '#007BFF',
     height: 60, // Increased the height for a sleeker appearance
     borderTopLeftRadius: 20, // Added curved edges
-    borderTopRightRadius: 20, // Added curved edges
+    borderTopRightRadius: 20,
+    borderBottomRightRadius: 20,
+    borderBottomLeftRadius: 20, // Added curved edges
     overflow: 'hidden', // Hide overflowing content
     elevation: 4, // Add shadow for a sleek look
     position: 'absolute', // Position at the bottom
-    bottom: 0, // Place it at the bottom of the screen
+    bottom: 5, // Place it at the bottom of the screen
     left: 0,
     right: 0,
   },
