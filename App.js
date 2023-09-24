@@ -5,6 +5,9 @@ import LoginScreen from './LoginComponent';
 import HomeScreen from './HomeScreen';
 import RegisterScreen from './RegisterComponent';
 import { initializeApp } from 'firebase/app';
+import ProfileScreen from './ProfileScreen';
+import NotificationScreen from './NotificationScreen';
+import LocationScreen from './LocationScreen';
 
 const firebaseConfig = {
   apiKey: "AIzaSyCedB-4LvtpQwsOzg2Gl2VjASlMsS34Y7o",
@@ -24,6 +27,9 @@ const App = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator initialRouteName="Login">
+      <Stack.Screen name="Profile" component={ProfileScreen} />
+        <Stack.Screen name="Notification" component={NotificationScreen} />
+        <Stack.Screen name="Location" component={LocationScreen} />
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="Register" component={RegisterScreen} />
         <Stack.Screen name="Home" component={HomeScreen} />

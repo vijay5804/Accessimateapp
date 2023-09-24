@@ -1,13 +1,20 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native'; // Import Image component
+import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 const TabBar = ({ activeTab, setActiveTab }) => {
+  const navigation = useNavigation();
+
   const tabs = [
-    { name: 'Home', icon: require('../assets/Home.png') },
-    { name: 'Maps', icon: require('../assets/Location.png') },
-    { name: 'Notification', icon: require('../assets/Bell.png') }, // New tab
-    { name: 'Profile', icon: require('../assets/Profile.png') }, // New tab
+    { name: 'Home', icon: require('../assets/HomeIcon.png'), screen: 'Home' },
+    { name: 'Maps', icon: require('../assets/Maps.png'), screen: 'Location' },
+    { name: 'Notification', icon: require('../assets/BellIcon.png'), screen: 'Notification' },
+    { name: 'Profile', icon: require('../assets/ProfileIcon.png'), screen: 'Profile' },
   ];
+
+  const handleTabPress = (screenName) => {
+    navigation.navigate(screenName);
+  };
 
   return (
     <View style={styles.tabBar}>
@@ -18,7 +25,7 @@ const TabBar = ({ activeTab, setActiveTab }) => {
             styles.tab,
             activeTab === index ? styles.activeTab : null,
           ]}
-          onPress={() => setActiveTab(index)}
+          onPress={() => handleTabPress(tab.screen)}
         >
           <Image
             source={tab.icon}
@@ -36,11 +43,13 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
     alignItems: 'center',
     backgroundColor: '#007BFF',
-    height: 50,
-    borderTopWidth: 1,
-    borderTopColor: '#DDD',
-    position: 'absolute',
-    bottom: 0,
+    height: 60, // Increased the height for a sleeker appearance
+    borderTopLeftRadius: 20, // Added curved edges
+    borderTopRightRadius: 20, // Added curved edges
+    overflow: 'hidden', // Hide overflowing content
+    elevation: 4, // Add shadow for a sleek look
+    position: 'absolute', // Position at the bottom
+    bottom: 0, // Place it at the bottom of the screen
     left: 0,
     right: 0,
   },
@@ -50,8 +59,8 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   tabIcon: {
-    width: 20,
-    height: 20,
+    width: 24, // Increased icon size for better visibility
+    height: 24, // Increased icon size for better visibility
   },
   tabText: {
     fontSize: 16,

@@ -3,14 +3,35 @@ import { Text, StyleSheet, View, Pressable } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Image } from "expo-image";
 import { useNavigation } from "@react-navigation/native";
-import TabBar from "./components/TabBar";
 import { Color, FontFamily, FontSize, Border } from "./GlobalStyles";
+import TabBar from "./components/TabBar";
 
 const HomeScreen = () => {
   const navigation = useNavigation();
+  const handleVolunteerCardPress = () => {
+    console.log("Pressed on Volunteer Card");
+    // Add your custom logic here
+  };
+  const handleLocationCardPress = () => {
+    console.log("Pressed on Location Card");
+    // Add your custom logic here
+  };
+
+  // Handle the press for Community image
+  const handleCommunityPress = () => {
+    console.log("Pressed on Community");
+    // Add your custom logic here
+  };
+
+  // Handle the press for Travel Icon image
+  const handleTravelIconPress = () => {
+    console.log("Pressed on Travel Icon");
+    // Add your custom logic here
+  };
 
   return (
     <View style={styles.androidLarge1}>
+
       <View style={styles.welcomeParent}>
         <Text style={[styles.welcome, styles.searchTypo]}>Welcome ,</Text>
         <Text style={[styles.ishwaryaS, styles.searchTypo]}>ISHWARYA S</Text>
@@ -20,7 +41,7 @@ const HomeScreen = () => {
         locations={[0, 1]}
         colors={["#0085ff", "#00b2ff"]}
       />
-      <Text style={[styles.accessimate, styles.sosTypo]}>AccessiMate</Text>
+      <Image style={[styles.accessimate, styles.sosTypo]} source={require("./assets/AccessiMate.png")}></Image>
       <View style={[styles.searchTab, styles.searchLayout]}>
         <View style={[styles.searchTabInner, styles.searchLayout]}>
           <View style={[styles.searchTabInner, styles.searchLayout]}>
@@ -35,10 +56,34 @@ const HomeScreen = () => {
         /> 
       </View>
       <View style={[styles.cards, styles.cardsShadowBox]}>
-        <View style={[styles.cardsChild, styles.cardsLayout]} />
-        <View style={[styles.cardsItem, styles.cardsLayout]} />
-        <View style={[styles.cardsInner, styles.cardsInnerLayout]} />
-        <View style={[styles.rectangleView, styles.cardsInnerLayout]} />
+        <Pressable onPress={handleVolunteerCardPress}>
+        <Image
+          style={[styles.cardsChild, styles.cardsLayout]}
+          contentFit="cover"
+          source={require("./assets/VolunteerCard.png")}
+        />
+        </Pressable>
+        <Pressable onPress={handleLocationCardPress}>
+        <Image
+          style={[styles.cardsInner, styles.cardsInnerLayout]}
+          contentFit="cover"
+          source={require("./assets/LocationCard.png")}
+        />
+        </Pressable>
+        <Pressable onPress={handleCommunityPress}>
+        <Image
+          style={[styles.cardsItem, styles.cardsLayout]}
+          contentFit="cover"
+          source={require("./assets/Community.png")}
+        />
+        </Pressable>
+        <Pressable onPress={handleTravelIconPress}>
+        <Image
+          style={[styles.cardsItem, styles.cardsInnerLayout]}
+          contentFit="cover"
+          source={require("./assets/TravelIcon.png")}
+        />
+        </Pressable>
       </View>
       <Pressable
         style={[styles.emergencyButton, styles.cardsShadowBox]}
@@ -110,21 +155,21 @@ const styles = StyleSheet.create({
     fontSize: 20,
     width: 97,
     height: 23,
-    left: 0,
+    left: 5,
     top: 0,
   },
   ishwaryaS: {
     top: 23,
     fontSize: 22,
     height: 28,
-    left: 0,
+    left: 5,
     width: 145,
   },
   welcomeParent: {
     top: 125,
     height: 51,
     width: 145,
-    left: 27,
+    left: 132,
     position: "absolute",
   },
   androidLarge1Child: {
@@ -137,8 +182,8 @@ const styles = StyleSheet.create({
     position: "absolute",
   },
   accessimate: {
-    top: 35,
-    left: 22,
+    top: 15,
+    left: 130,
     fontStyle: "italic",
     fontWeight: "900",
     fontFamily: FontFamily.interBlack,
@@ -157,12 +202,12 @@ const styles = StyleSheet.create({
     position: "absolute",
   },
   searchTabInner: {
-    left: 0,
+    left: 5,
     top: 0,
   },
   search: {
     top: 13,
-    left: 39,
+    left: 44,
     fontSize: 15,
     width: 74,
     height: 16,
@@ -170,7 +215,7 @@ const styles = StyleSheet.create({
   },
   frameIcon: {
     top: 10,
-    left: 10,
+    left: 15,
     width: 24,
     height: 24,
     position: "absolute",
@@ -192,11 +237,23 @@ const styles = StyleSheet.create({
   rectangleView: {
     top: 177,
   },
+  volunteer: {
+    top: 7,
+    left: 43,
+    fontSize: FontSize.captionSubdue_size,
+    color: "#4471a5",
+  },
+  sosTypo: {
+    fontFamily: FontFamily.interBold,
+    fontWeight: "700",
+    position: "absolute",
+    textAlign: "left",
+  },
   cards: {
     top: 208,
     width: 309,
     height: 325,
-    left: 27,
+    left: 40,
   },
   emergencyButtonChild: {
     top: -6,
@@ -223,8 +280,8 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   emergencyButton: {
-    top: 550,
-    left: 130,
+    top: 540,
+    left: 140,
     width: 103,
     height: 99,
   },
