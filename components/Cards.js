@@ -26,11 +26,12 @@ const Cards = () => {
   return (
     <View style={[styles.cards, styles.cardsShadowBox]}>
         <Pressable onPress={handleVolunteerCardPress} style={[styles.PressableImage]}>
+          <Text>Volunteer</Text>
         <Image
           style={[styles.cardsChild, styles.cardsLayout]}
           contentFit="cover"
           source={require("../assets/VolunteerCard.png")}
-        />
+        ><Text>Volunteer</Text></Image>
         </Pressable>
         <Pressable onPress={handleLocationCardPress} style={[styles.PressableImage]}>
         <Image

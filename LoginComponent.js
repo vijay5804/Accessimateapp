@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Image } from 'react-native';
 import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
-import { useNavigation } from '@react-navigation/native'; // Import useNavigation
-import { useFonts, Lobster } from '@expo-google-fonts/inter';
+import { useNavigation } from '@react-navigation/native'; 
+import { FontFamily } from './GlobalStyles';// Import useNavigation
+import { useFonts, Inter_700Bold } from '@expo-google-fonts/inter';
 
 
 const commonInputStyles = {
@@ -94,7 +95,7 @@ const LoginScreen = () => {
   return (
     <View style={styles.container}>
       <Image style={{top:-20}} source={require("./assets/AccessiMate.png")}/>
-      <Text style={{ fontFamily: 'Lobster-Regular', fontSize: 30,top:-10,color: "#029EFB" }}>Login</Text>
+      <Text style={{ fontFamily: FontFamily.interBold, fontSize: 30,top:-10,color: "#029EFB" }}>Login</Text>
       {errorMessage && <Text style={styles.error}>{errorMessage}</Text>}
       <TextInput
         placeholder="Email"
