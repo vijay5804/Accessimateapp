@@ -196,8 +196,8 @@ const styles = StyleSheet.create({
       fontWeight: "700",
     },
     emergencyButton: {
-      top: 570,
-      left: 140,
+      top: 585,
+      left: 135,
       width: 103,
       height: 99,
     },

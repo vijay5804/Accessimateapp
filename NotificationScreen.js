@@ -6,7 +6,7 @@ const NotificationScreen = () => {
   return (
     <View style={styles.container}>
       <View style={styles.content}>
-        <Text>Notification Screen Content</Text>
+        <Text>No Notifications!</Text>
       </View>
       <TabBar />
     </View>
