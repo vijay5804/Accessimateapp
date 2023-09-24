@@ -31,7 +31,7 @@ const Cards = () => {
           style={[styles.cardsChild, styles.cardsLayout]}
           contentFit="cover"
           source={require("../assets/VolunteerCard.png")}
-        ><Text>Volunteer</Text></Image>
+        /><Text>Volunteer</Text>
         </Pressable>
         <Pressable onPress={handleLocationCardPress} style={[styles.PressableImage]}>
         <Image
