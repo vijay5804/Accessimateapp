@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden', // Hide overflowing content
     elevation: 4, // Add shadow for a sleek look
     position: 'absolute', // Position at the bottom
-    bottom: 5, // Place it at the bottom of the screen
+    bottom: 0, // Place it at the bottom of the screen
     left: 0,
     right: 0,
   },

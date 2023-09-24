@@ -14,7 +14,7 @@ const HomeScreen = () => {
     <View style={styles.androidLarge1}>
 
       <View style={styles.welcomeParent}>
-        <Text style={[styles.welcome, styles.searchTypo]}>Welcome ,</Text>
+        <Text style={[styles.welcome, styles.searchTypo]}>Welcome,</Text>
         <Text style={[styles.ishwaryaS, styles.searchTypo]}>ISHWARYA S</Text>
       </View>
       <LinearGradient
@@ -90,14 +90,14 @@ const styles = StyleSheet.create({
     fontSize: 20,
     width: 97,
     height: 23,
-    left: 5,
+    left: 20,
     top: 0,
   },
   ishwaryaS: {
     top: 23,
     fontSize: 22,
     height: 28,
-    left: 5,
+    left: 0,
     width: 145,
   },
   welcomeParent: {
@@ -142,7 +142,8 @@ const styles = StyleSheet.create({
     opacity: 0.75,
     backgroundColor: "#D9D9D9",
     margin: 16,
-    elevation: 2, // Add elevation for shadow on Android
+    elevation: 2,
+    color: Color.colorBlack, // Add elevation for shadow on Android
   },
   searchInput: {
     flex: 1,
@@ -265,7 +266,7 @@ const styles = StyleSheet.create({
     flex: 1,
     width: "100%",
     height: 800,
-    overflow: "hidden",
+    overflow: "visible",
   },
 });
 

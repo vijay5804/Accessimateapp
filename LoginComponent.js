@@ -27,7 +27,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 30,
     color: '#029EFB',
-    fontFamily: 'Lobster-Regular',
     fontSize: 40,// Change text color
   },
   input: {

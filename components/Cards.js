@@ -25,28 +25,28 @@ const Cards = () => {
 
   return (
     <View style={[styles.cards, styles.cardsShadowBox]}>
-        <Pressable onPress={handleVolunteerCardPress}>
+        <Pressable onPress={handleVolunteerCardPress} style={[styles.PressableImage]}>
         <Image
           style={[styles.cardsChild, styles.cardsLayout]}
           contentFit="cover"
           source={require("../assets/VolunteerCard.png")}
         />
         </Pressable>
-        <Pressable onPress={handleLocationCardPress}>
+        <Pressable onPress={handleLocationCardPress} style={[styles.PressableImage]}>
         <Image
           style={[styles.cardsInner, styles.cardsInnerLayout]}
           contentFit="cover"
           source={require("../assets/LocationCard.png")}
         />
         </Pressable>
-        <Pressable onPress={handleCommunityPress}>
+        <Pressable onPress={handleCommunityPress} style={[styles.PressableImage]}>
         <Image
           style={[styles.cardsItem, styles.cardsLayout]}
           contentFit="cover"
           source={require("../assets/Community.png")}
         />
         </Pressable>
-        <Pressable onPress={handleTravelIconPress}>
+        <Pressable onPress={handleTravelIconPress} style={[styles.PressableImage]}>
         <Image
           style={[styles.cardsItem, styles.cardsInnerLayout]}
           contentFit="cover"
@@ -179,6 +179,7 @@ const styles = StyleSheet.create({
   },
   cardsChild: {
     top: 0,
+    
   },
   cardsItem: {
     top: 177,
@@ -205,7 +206,7 @@ const styles = StyleSheet.create({
     top: 208,
     width: 309,
     height: 325,
-    left: 40,
+    left: 50,
   },
   emergencyButtonChild: {
     top: -6,
@@ -249,6 +250,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     overflow: "hidden",
   },
+
   androidLarge1: {
     backgroundColor: Color.colorWhite,
     flex: 1,
