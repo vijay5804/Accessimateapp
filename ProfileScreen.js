@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image } from 'react-native';
+import TabBar from './components/TabBar';
 
 const ProfileScreen = () => {
   const [user, setUser] = useState({
-    name: 'John Doe',
-    email: 'johndoe@example.com',
+    name: 'Ishwarya S',
+    email: 'ishwaryas@gmail.com',
     bio: 'A passionate developer and explorer.',
-    profileImage: require('./assets/profile.png'), // Replace with the user's profile image
+    profileImage: require('./assets/Volunteer.png'), // Replace with the user's profile image
     disability: 'Wheelchair User', // Specific disability information
     assistiveDevices: ['Wheelchair', 'Voice Assistant'], // List of assistive devices
     emergencyContact: 'Emergency Contact Name', // Emergency contact details
@@ -19,6 +20,7 @@ const ProfileScreen = () => {
   };
 
   return (
+    <>
     <ScrollView style={styles.container}>
       <View style={styles.header}>
         <Image source={user.profileImage} style={styles.profileImage} />
@@ -56,13 +58,20 @@ const ProfileScreen = () => {
         <Text style={styles.editButtonText}>Edit Profile</Text>
       </TouchableOpacity>
     </ScrollView>
+    <TabBar style={[styles.TabBar]}/>
+    </>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
+    top: -50,
     flex: 1,
+    height: "100%",
     backgroundColor: '#ffffff',
+  },
+  TabBar: {
+    top:150,
   },
   header: {
     alignItems: 'center',
