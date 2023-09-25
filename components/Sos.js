@@ -1,11 +1,14 @@
 import { Color, FontFamily, FontSize, Border } from "../GlobalStyles";
 import { Text, StyleSheet, View, Pressable, Image } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+
 const Sos = () =>
 {
+  const navigation = useNavigation();
     return(
         <Pressable
         style={[styles.emergencyButton, styles.cardsShadowBox]}
-        onPress={() => navigation.navigate("../SOSScreen")}
+        onPress={() => navigation.navigate("Sos")}
       >
         <Image
           style={styles.emergencyButtonChild}
