@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
   welcome: {
     fontSize: 20,
     width: 97,
-    height: 23,
+    height: 26,
     left: 20,
     top: 0,
   },

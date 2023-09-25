@@ -135,11 +135,11 @@ const styles = StyleSheet.create({
   },
   CardText1: {
     left:37,
-    top: 8,
+    top: 28,
   },
   CardText2: {
     left:207,
-    top: -13,
+    top: 3,
   },
   CardText3: {
     left:30,
@@ -198,14 +198,14 @@ const styles = StyleSheet.create({
     left: 18,
   },
   cardsChild: {
-    top: 0,
+    top: 20,
     
   },
   cardsItem: {
     top: 177,
   },
   cardsInner: {
-    top: -21,
+    top: -1,
   },
   rectangleView: {
     top: 177,
