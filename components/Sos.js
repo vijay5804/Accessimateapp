@@ -5,7 +5,7 @@ const Sos = () =>
     return(
         <Pressable
         style={[styles.emergencyButton, styles.cardsShadowBox]}
-        onPress={() => navigation.navigate("AndroidLarge2")}
+        onPress={() => navigation.navigate("../SOSScreen")}
       >
         <Image
           style={styles.emergencyButtonChild}
