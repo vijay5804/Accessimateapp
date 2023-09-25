@@ -4,7 +4,7 @@ import Communications from 'react-native-communications';
 
 const SOSScreen = () => {
   const handleEmergencyCall = () => {
-    Communications.phonecall('911', true);
+    Communications.phonecall('8072395473', true);
   };
 
   return (
