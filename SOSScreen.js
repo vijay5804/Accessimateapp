@@ -1,23 +1,17 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { useNavigation } from "@react-navigation/native";
-import TabBar from "./components/TabBar";
-
+import { View, Text, Button, StyleSheet } from 'react-native';
+import Communications from 'react-native-communications';
 
 const SOSScreen = () => {
-  const makeEmergencyCall = () => {
-    console.log("SOS")
+  const handleEmergencyCall = () => {
+    Communications.phonecall('911', true);
   };
 
   return (
-    <View style={styles.androidLarge1}>
     <View style={styles.container}>
-      <Text style={styles.title}>Emergency SOS</Text>
-      <TouchableOpacity onPress={makeEmergencyCall} style={styles.sosButton}>
-        <Text style={styles.buttonText}>Call Emergency</Text>
-      </TouchableOpacity>
-    </View>
-     <TabBar/>
+      <Text style={styles.title}>SOS Page</Text>
+      <Text style={styles.instructions}>In case of emergency, tap the button below to make an emergency call:</Text>
+      <Button title="Emergency Call" onPress={handleEmergencyCall} color="#FF0000" />
     </View>
   );
 };
@@ -27,33 +21,16 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
   },
-  androidLarge1Child: {
-    top: 741,
-    left: 6,
-    borderRadius: 32,
-    width: 350,
-    height: 49,
-    backgroundColor: "transparent",
-    position: "absolute",
-  },
-  
   title: {
     fontSize: 24,
     fontWeight: 'bold',
     marginBottom: 20,
   },
-  sosButton: {
-    backgroundColor: 'red',
-    padding: 16,
-    borderRadius: 8,
-    top:300,
-  },
-  buttonText: {
-    color: 'white',
-    fontSize: 18,
-    fontWeight: 'bold',
+  instructions: {
+    fontSize: 16,
+    marginBottom: 20,
   },
 });
 
