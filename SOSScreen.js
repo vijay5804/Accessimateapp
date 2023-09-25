@@ -1,26 +1,15 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import CallEmergency from 'react-native-call-emergency';
-import { useNavigation } from "@react-navigation/native";
 import TabBar from "./components/TabBar";
 
 
 const SOSScreen = () => {
-  const makeEmergencyCall = () => {
-    CallEmergency.makeCall()
-      .then(() => {
-        console.log('Emergency call initiated.');
-      })
-      .catch((error) => {
-        console.error('Error initiating emergency call:', error);
-      });
-  };
 
   return (
     <View style={styles.androidLarge1}>
     <View style={styles.container}>
       <Text style={styles.title}>Emergency SOS</Text>
-      <TouchableOpacity onPress={makeEmergencyCall} style={styles.sosButton}>
+      <TouchableOpacity style={styles.sosButton}>
         <Text style={styles.buttonText}>Call Emergency</Text>
       </TouchableOpacity>
     </View>
@@ -55,6 +44,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'red',
     padding: 16,
     borderRadius: 8,
+    top: 200,
   },
   buttonText: {
     color: 'white',
