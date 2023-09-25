@@ -1,14 +1,18 @@
 import { Color, FontFamily, FontSize, Border } from "../GlobalStyles";
 import { Text, StyleSheet, View, Pressable, Image } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";0.
+import Communications from 'react-native-communications';
 
 const Sos = () =>
 {
   const navigation = useNavigation();
+  const handleEmergencyCall = () => {
+    Communications.phonecall('8072395473', true);
+  };
     return(
         <Pressable
         style={[styles.emergencyButton, styles.cardsShadowBox]}
-        onPress={() => navigation.navigate("Sos")}
+        onPress={handleEmergencyCall}
       >
         <Image
           style={styles.emergencyButtonChild}

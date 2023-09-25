@@ -1,25 +1,34 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Pressable, Image } from 'react-native';
 import { Color, FontFamily, FontSize, Border } from "../GlobalStyles";
+import { useNavigation } from '@react-navigation/native';
+
 const Cards = () => {
+
+  const navigation = useNavigation();
+
   const handleVolunteerCardPress = () => {
     console.log("Pressed on Volunteer Card");
+    navigation.navigate("Volunteer");
     // Add your custom logic here
   };
   const handleLocationCardPress = () => {
     console.log("Pressed on Location Card");
+    navigation.navigate("Location");
     // Add your custom logic here
   };
 
   // Handle the press for Community image
   const handleCommunityPress = () => {
     console.log("Pressed on Community");
+    navigation.navigate("Community");
     // Add your custom logic here
   };
 
   // Handle the press for Travel Icon image
   const handleTravelIconPress = () => {
     console.log("Pressed on Travel Icon");
+    navigation.navigate("Travel");
     // Add your custom logic here
   };
 

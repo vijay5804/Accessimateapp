@@ -10,6 +10,9 @@ import NotificationScreen from './NotificationScreen';
 import LocationScreen from './LocationScreen';
 import BoardingScreen from './BoardingScreen';
 import SOSScreen from './SOSScreen';
+import VolunteerScreen from './VolunteerScreen';
+import CommunityScreen from './CommunityScreen';
+import TravelScreen from './TravelScreen';
 
 const firebaseConfig = {
   apiKey: "AIzaSyCedB-4LvtpQwsOzg2Gl2VjASlMsS34Y7o",
@@ -37,6 +40,9 @@ const App = () => {
         <Stack.Screen name="Home" component={HomeScreen} /> 
         <Stack.Screen name="Board" component={BoardingScreen} />
         <Stack.Screen name="Sos" component={SOSScreen} />
+        <Stack.Screen name="Volunteer" component={VolunteerScreen} />
+        <Stack.Screen name="Community" component={CommunityScreen} />
+        <Stack.Screen name="Travel" component={TravelScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
