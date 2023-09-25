@@ -1,60 +1,70 @@
-import React, { useEffect, useState } from 'react';
-import { Text, StyleSheet, View, PermissionsAndroid } from 'react-native';
-import MapView, { Marker } from 'react-native-maps'; // Import Marker from react-native-maps
+import React from 'react';
+import { View, StyleSheet } from 'react-native';
+import MapView, { Marker } from 'react-native-maps';
 import TabBar from './components/TabBar';
 
-const LocationScreen = () => {
-  const [region, setRegion] = useState({
-    latitude: 10.7563251684, // Default latitude
-    longitude: 78.651, // Default longitude
+const MapScreen = () => {
+  // Default starting position
+  const initialRegion = {
+    latitude: 10.7563251684,
+    longitude: 78.651,
     latitudeDelta: 0.0922,
     longitudeDelta: 0.0421,
-  });
-
-  useEffect(() => {
-    requestLocationPermission();
-  }, []);
-
-  const requestLocationPermission = async () => {
-    try {
-      const granted = await PermissionsAndroid.request(
-        PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION
-      );
-      if (granted === PermissionsAndroid.RESULTS.GRANTED) {
-        // Permission granted, you can now access the user's location
-        navigator.geolocation.getCurrentPosition(
-          (position) => {
-            const { latitude, longitude } = position.coords;
-            setRegion({
-              latitude,
-              longitude,
-              latitudeDelta: 0.0922,
-              longitudeDelta: 0.0421,
-            });
-          },
-          (error) => {
-            console.error(error);
-          },
-          { enableHighAccuracy: true, timeout: 20000, maximumAge: 1000 }
-        );
-      } else {
-        console.log('Location permission denied');
-      }
-    } catch (err) {
-      console.warn(err);
-    }
   };
+
+  // Define an array of nearby locations with coordinates and titles
+  const nearbyLocations = [
+    {
+      title: 'Nearby Wheelchair-Accessible Destination 1',
+      latitude: 10.7563251684, // Offset the latitude for demonstration
+      longitude: 78.651, // Offset the longitude for demonstration
+    },
+    {
+      title: 'Nearby Wheelchair-Accessible Destination 2',
+      latitude: 10.7563251684 - 0.015, // Offset the latitude for demonstration
+      longitude: 78.651 - 0.015, // Offset the longitude for demonstration
+    },
+    {
+      title: 'Nearby Accessible Restroom 1',
+      latitude: 10.7563251684 + 0.02, // Offset the latitude for demonstration
+      longitude: 78.651 - 0.02, // Offset the longitude for demonstration
+    },
+    {
+      title: 'Nearby Wheelchair-Accessible Destination 1',
+      latitude: 10.7563251684 + 0.011, // Offset the latitude for demonstration
+      longitude: 78.651, // Offset the longitude for demonstration
+    },
+    {
+      title: 'Nearby Wheelchair-Accessible Destination 2',
+      latitude: 10.7563251684 - 0.025, // Offset the latitude for demonstration
+      longitude: 78.651 - 0.015, // Offset the longitude for demonstration
+    },
+    {
+      title: 'Nearby Accessible Restroom 1',
+      latitude: 10.7563251684 + 0.22, // Offset the latitude for demonstration
+      longitude: 78.651 - 0.02, // Offset the longitude for demonstration
+    },
+  ];
 
   return (
     <View style={styles.container}>
       <MapView
         style={styles.map}
-        initialRegion={region} // Use the region state to set the initial region
+        initialRegion={initialRegion}
       >
-        {/* Display a marker at the user's current location */}
-        <Marker coordinate={{ latitude: region.latitude, longitude: region.longitude }} />
-      </MapView>
-      <TabBar />
+        {/* Map markers based on the nearby hardcoded locations */}
+        {nearbyLocations.map((location, index) => (
+          <Marker
+            key={index}
+            coordinate={{
+              latitude: location.latitude,
+              longitude: location.longitude,
+            }}
+            title={location.title}
+          />
+        ))}
+      </MapView> 
+      <TabBar/>
     </View>
   );
 };
@@ -68,4 +78,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default LocationScreen;
+export default MapScreen;
